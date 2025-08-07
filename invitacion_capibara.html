@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>¡Invitación Capibara de Haylen!</title>
+    <style>
+        body {
+        font-family: sans-serif;
+        background-color: #fcd9e5;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        margin: 20px; /* Añade un poco de margen alrededor del body */
+        }
+
+        .invitacion-contenedor {
+        background-color: #ffeaf2;
+        border-radius: 15px;
+        padding: 0px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        animation: aparecer 1s ease-in-out forwards;
+        opacity: 0;
+        transform: scale(0.9);
+        max-width: 400px; /* Ajusta este valor según el ancho máximo deseado para la invitación /
+        margin-left: auto;
+        margin-right: auto; / Esto centra el contenedor si tiene un ancho máximo */
+        }
+
+        @keyframes aparecer {
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .capibara-imagen {
+            max-width: 100%;
+            height: auto;
+            margin-bottom: 5px;
+            animation: flotar 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes flotar {
+            0% {
+                transform: translateY(0);
+            }
+            100% {
+                transform: translateY(-100px);
+            }
+        }
+
+        h1 {
+            color: #3d7e6a;
+            margin-bottom: 5px;
+            animation: slideInDown 1s ease-out;
+            transform: translateY(-50px);
+            opacity: 0;
+        }
+
+        @keyframes slideInDown {
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .informacion {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+            animation: fadeIn 1.5s ease-in-out 0.5s forwards;
+            opacity: 0;
+            animation: slideInDown 15s ease-in-out infinite alternate;
+        }
+
+        @keyframes fadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        .boton-confirmar {
+            background-color: #5cb85c;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            text-decoration: none;
+            display: inline-block;
+            font-size: 16px;
+            cursor: pointer;
+            animation: pulse 2s ease-in-out infinite alternate;
+        }
+
+        /* Estilos para la nueva imagen de agradecimiento */
+        .capibara-agradecimiento {
+            max-width: 100%;
+            margin-top: 5px;
+            display: none; /* Esto es lo más importante: oculta la imagen por defecto */
+            animation: fadeIn 0.5s ease-in; /* Le daremos un efecto de aparición */
+        }
+
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
+            100% {
+                transform: scale(1.25);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="invitacion-contenedor">
+        <h1>¡Fiesta Capibara de Haylen!</h1>
+        <img src="/images/capibara1.jpg" alt="Capibara Adorable" class="capibara-imagen">
+        <div class="informacion">
+            <p>¡Hola, amiguit@!</p>
+            <p>Estás invitado a mi cumpleaños número <strong>6</strong>.</p>
+            <p><STRong>Acompáñanos a celebrar con una divertida fiesta temática de capibaras.</STRong></p>
+            <p><strong>Fecha:</strong> 14 de Agosto</p>
+            <p><strong>Hora:</strong> 11:30 AM</p>
+            <p><strong>Lugar:</strong> Colegio</p>
+            <p><STRong>¡Habrá juegos, pastel y muchas sorpresas!</STRong></p>
+        </div>
+        <a href="mailto:[Tu Correo Electrónico]?subject=Confirmación%20Cumpleaños%20Haylen" class="boton-confirmar" id="boton-confirmar">Confirmar Asistencia</a>
+
+        <img src="/images/capibara2.jpg" alt="Capibara aplaudiendo" class="capibara-agradecimiento" id="imagen-agradecimiento">
+    </div>
+
+    <script>
+        // Esperamos a que el documento se cargue completamente
+        document.addEventListener('DOMContentLoaded', function() {
+            // Seleccionamos el botón y la imagen por sus IDs
+            const botonConfirmar = document.getElementById('boton-confirmar');
+            const imagenAgradecimiento = document.getElementById('imagen-agradecimiento');
+
+            // Añadimos un "escuchador de eventos" al botón
+            botonConfirmar.addEventListener('click', function(evento) {
+                // Evitamos que el enlace del botón abra el cliente de correo
+                evento.preventDefault(); 
+
+                // Ocultamos el botón
+                botonConfirmar.style.display = 'none';
+
+                // Mostramos la imagen de agradecimiento
+                imagenAgradecimiento.style.display = 'block';
+
+                // Puedes añadir un mensaje de agradecimiento extra si quieres
+                //const informacion = document.querySelector('.informacion');
+                //informacion.innerHTML = "<p>¡Nos vemos en la fiesta!</p>";
+            });
+        });
+    </script>
+</body>
+</html>
